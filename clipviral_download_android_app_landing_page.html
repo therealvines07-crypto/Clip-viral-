@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Roboto+Flex:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-tertiary":"#ffffff","primary-fixed-dim":"#c3c0ff","primary":"#3525cd","surface-container":"#efebff","surface-container-high":"#e9e5ff","primary-fixed":"#e2dfff","background":"#fcf8ff","surface-bright":"#fcf8ff","surface":"#fcf8ff","secondary-container":"#57dffe","outline":"#777587","error-container":"#ffdad6","surface-container-lowest":"#ffffff","surface-variant":"#e3dfff","on-secondary-container":"#006172","inverse-on-surface":"#f3eeff","surface-container-highest":"#e3dfff","on-error-container":"#93000a","tertiary-container":"#b6166f","secondary":"#00687a","inverse-primary":"#c3c0ff","error":"#ba1a1a","on-primary":"#ffffff","secondary-fixed-dim":"#4cd7f6","tertiary":"#8f0055","on-error":"#ffffff","on-tertiary-container":"#ffcede","tertiary-fixed":"#ffd9e4","on-primary-fixed-variant":"#3323cc","on-secondary":"#ffffff","primary-container":"#4f46e5","surface-dim":"#dad6ff","surface-container-low":"#f6f2ff","surface-tint":"#4d44e3","on-surface":"#181445","outline-variant":"#c7c4d8","on-surface-variant":"#464555","inverse-surface":"#2d2a5b","on-tertiary-fixed-variant":"#8c0053","tertiary-fixed-dim":"#ffb0cd","on-tertiary-fixed":"#3e0022","secondary-fixed":"#acedff","on-background":"#181445","on-primary-fixed":"#0f0069","on-secondary-fixed":"#001f26","on-primary-container":"#dad7ff","on-secondary-fixed-variant":"#004e5c"},"borderRadius":{"DEFAULT":"1rem","lg":"2rem","xl":"3rem","full":"9999px"},"spacing":{"space-lg":"1.5rem","gutter-desktop":"1.5rem","space-md":"1rem","gutter":"1rem","margin-desktop":"3rem","margin-tablet":"2rem","margin":"1rem","space-xs":"0.25rem","gutter-tablet":"1.5rem","space-xl":"2.5rem","space-sm":"0.5rem"},"fontFamily":{"headline-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"label-lg":["Roboto Flex"],"display-lg":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-sm":["Roboto Flex"],"label-md":["Roboto Flex"],"title-lg":["Plus Jakarta Sans"],"body-lg":["Roboto Flex"],"body-sm":["Roboto Flex"],"body-md":["Roboto Flex"],"title-md":["Roboto Flex"]},"fontSize":{"headline-md":["28px",{"lineHeight":"36px","fontWeight":"600"}],"headline-sm":["22px",{"lineHeight":"28px","fontWeight":"600"}],"display-lg-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"800"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"display-lg":["56px",{"lineHeight":"64px","letterSpacing":"-0.02em","fontWeight":"800"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"24px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"title-md":["16px",{"lineHeight":"22px","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-space-md"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center shadow-[0_4px_12px_rgba(79,70,229,0.2)]"><span class="material-symbols-outlined text-on-primary text-[24px]">auto_videocam</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">ClipViral</span><span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider -mt-1">AI Studio</span></div></div><nav class="hidden lg:flex items-center gap-1 bg-surface-container-low px-3 py-1.5 rounded-full shadow-[0_1px_4px_rgba(79,70,229,0.04)]" data-active-classes="bg-surface-container-high text-primary font-bold rounded-full"><a class="px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="features" href="#">Features</a><a class="px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="how-it-works" href="#">How it Works</a><a class="px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="free-guarantee" href="#">Free Guarantee</a><a class="px-4 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="faq" href="#">FAQ</a></nav><div class="flex items-center gap-space-md"><a class="inline-flex items-center justify-center gap-2 h-12 px-space-lg rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg shadow-[0_4px_16px_rgba(79,70,229,0.25)] hover:bg-primary transition-all active:scale-[0.98]" data-path="download-apk" href="#"><span class="material-symbols-outlined text-[20px]">download</span><span>Download Android App / Get APK</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]"><div class="flex flex-col w-full">
+<!-- Top Ambient Glow Aura (Contained) -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[850px] h-[450px] bg-primary-fixed/60 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<div class="absolute top-72 right-12 w-[340px] h-[340px] bg-secondary-fixed/40 rounded-full blur-[90px] pointer-events-none -z-10"></div>
+<!-- 1. HERO SECTION -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 pt-12 pb-20">
+<!-- Eyebrow Pill -->
+<div class="flex items-center justify-center lg:justify-start mb-6">
+<div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-container-high shadow-sm hover:shadow transition-shadow">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">v2.4 Now Available</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">100% Free Forever</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Zero Subscription or Credits</span>
+</div>
+</div>
+<!-- Main Grid: Pitch + Phone Showcase -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Left 7 Cols: Value Proposition & Download Action Suite -->
+<div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+<h1 class="font-display-lg text-display-lg text-on-surface font-extrabold tracking-tight max-w-2xl leading-[1.08]">
+            Turn Any Long Video into <span class="bg-gradient-to-r from-primary via-primary-container to-secondary bg-clip-text text-transparent">Viral Shorts</span> with 1 Tap.
+          </h1>
+<p class="mt-6 font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
+            Paste a YouTube, Twitch, or podcast link. ClipViral isolates high-retention hooks, synthesizes punchy Hormozi/Beast animated captions in 28+ languages, locks 9:16 smart speaker tracking, and exports straight to your Android gallery in pristine 1080p 60fps.
+          </p>
+<!-- Download CTAs Array -->
+<div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+<!-- Primary Download Button -->
+<a class="group relative inline-flex items-center justify-between gap-4 px-6 py-4 rounded-full bg-primary text-on-primary shadow-xl shadow-primary/25 hover:bg-primary-container hover:shadow-2xl hover:shadow-primary/35 transition-all transform active:scale-[0.98]" href="#download-options">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px] text-on-primary">android</span>
+</div>
+<div class="flex flex-col text-left">
+<span class="font-title-lg text-title-lg leading-tight font-bold tracking-tight">Download APK (Direct)</span>
+<span class="font-label-sm text-label-sm text-on-primary/80">v2.4 • 48 MB • Android 10+</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[22px] group-hover:translate-y-0.5 transition-transform">download</span>
+</a>
+<!-- Google Play Store Button -->
+<a class="inline-flex items-center justify-center gap-3 px-6 py-4 rounded-full bg-surface-container-high text-on-surface hover:bg-surface-variant transition-colors shadow-sm" href="#download-options">
+<span class="material-symbols-outlined text-secondary text-[24px]">shop</span>
+<div class="flex flex-col text-left">
+<span class="font-title-md text-title-md font-semibold leading-tight">Google Play Store</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Early Access Program</span>
+</div>
+</a>
+</div>
+<!-- Tertiary Web / QR Interactive Popover trigger + Safe Seal -->
+<div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+<span class="font-label-md text-label-md font-medium">Google Play Protect Verified</span>
+</div>
+<!-- QR code quick trigger -->
+<div class="relative group cursor-pointer inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px] text-primary">qr_code_2</span>
+<span class="font-label-md text-label-md text-primary font-bold">Scan to Install on Android</span>
+<!-- Hover Popover Card -->
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 hidden group-hover:flex flex-col items-center p-4 bg-surface-container-lowest rounded-2xl shadow-2xl z-30 w-52 pointer-events-none">
+<div class="w-36 h-36 bg-surface-container flex items-center justify-center rounded-xl p-2 shadow-inner">
+<!-- Vector Realistic QR Code -->
+<svg class="w-full h-full text-on-surface" fill="currentColor" viewbox="0 0 100 100">
+<path d="M0,0 h30 v30 h-30 z M6,6 v18 h18 v-18 z M10,10 h10 v10 h-10 z"></path>
+<path d="M70,0 h30 v30 h-30 z M76,6 v18 h18 v-18 z M80,10 h10 v10 h-10 z"></path>
+<path d="M0,70 h30 v30 h-30 z M6,76 v18 h18 v-18 z M10,80 h10 v10 h-10 z"></path>
+<rect height="8" width="8" x="38" y="10"></rect>
+<rect height="14" width="8" x="52" y="10"></rect>
+<rect height="6" width="22" x="38" y="24"></rect>
+<rect height="24" width="6" x="10" y="38"></rect>
+<rect height="8" width="10" x="22" y="42"></rect>
+<rect height="12" width="12" x="38" y="38"></rect>
+<rect height="8" width="8" x="56" y="38"></rect>
+<rect height="6" width="20" x="70" y="38"></rect>
+<rect height="14" width="10" x="80" y="48"></rect>
+<rect height="18" width="6" x="38" y="56"></rect>
+<rect height="6" width="14" x="50" y="54"></rect>
+<rect height="14" width="14" x="50" y="66"></rect>
+<rect height="8" width="8" x="70" y="70"></rect>
+<rect height="16" width="8" x="84" y="74"></rect>
+<rect height="10" width="6" x="38" y="80"></rect>
+</svg>
+</div>
+<span class="mt-2 font-label-sm text-label-sm text-on-surface font-semibold text-center">Scan with Camera</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-center">Direct .APK Installer</span>
+</div>
+</div>
+</div>
+<!-- Trust Badges Bar -->
+<div class="mt-10 pt-6 w-full flex flex-wrap items-center justify-center lg:justify-start gap-y-3 gap-x-6 text-on-surface-variant font-label-md text-label-md">
+<div class="flex items-center gap-1.5">
+<div class="flex text-tertiary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-bold text-on-surface">4.9/5 Rating</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">movie</span>
+<span><strong>250,000+</strong> Clips Exported</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span>No Watermarks Ever</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">credit_card_off</span>
+<span>Zero Card Required</span>
+</div>
+</div>
+</div>
+<!-- Right 5 Cols: Phone Showcase Mockup + Kinetic Floating Tags -->
+<div class="lg:col-span-5 relative flex items-center justify-center">
+<!-- Background Glow Orb for Depth -->
+<div class="absolute w-72 h-72 rounded-full bg-primary-fixed blur-3xl opacity-70 -z-10"></div>
+<!-- Android Handset Container -->
+<div class="relative w-[310px] sm:w-[330px] rounded-[44px] bg-inverse-surface p-3 shadow-[0_25px_60px_-15px_rgba(24,20,69,0.35)]">
+<!-- Screen Rim & Punch Hole -->
+<div class="relative rounded-[36px] overflow-hidden bg-black aspect-[9/19] flex flex-col justify-between">
+<!-- Android Status Bar -->
+<div class="w-full pt-3 px-6 pb-2 flex items-center justify-between text-white text-[12px] font-medium z-20">
+<span>9:41</span>
+<div class="w-4 h-4 rounded-full bg-black/80 flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-black"></div>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">wifi</span>
+<span class="material-symbols-outlined text-[14px]">battery_full</span>
+</div>
+</div>
+<!-- Shorts Video Mockup Content -->
+<div class="relative flex-1 w-full overflow-hidden flex flex-col justify-end p-4">
+<!-- Video Image Placeholder -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A dynamic high-energy podcast speaker speaking into a Shure SM7B studio microphone with vibrant neon purple and cyan rim lighting, cinematic framing, 9:16 vertical smartphone format" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBatD1MfsByoFsdB8DqaoCb7R4fThl0LzarHz-DrwXjisIHteeRy5YFWLfrWo3Y08qBRHNWpEkFXdaEjiUJyvRAJ6D6PSxzGuBXpXc6IwRvgt6IsaeKmYArhrMu_tUUlyLQzqvA8bOS1wLjTScMgez8nCPEuidbYfD1dWnFXZZgxKXlYOAXBp3Ga3Kr_Jk882e-6q5lf46JrWrJSa5AUNIGl13QWyQW77tAYeQjFM4')"></div>
+<!-- Dark Gradient Scrim for Readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/40"></div>
+<!-- Top Metric Overlay (Hook Score Chip) -->
+<div class="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/90 backdrop-blur-md text-on-primary">
+<span class="material-symbols-outlined text-[16px] text-secondary-container">bolt</span>
+<span class="font-label-sm text-label-sm font-bold tracking-wide">VIRAL HOOK: 98%</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed animate-ping"></span>
+<span>1080p 60fps</span>
+</div>
+</div>
+<!-- Center Kinetic Hormozi Subtitles Graphic -->
+<div class="relative z-10 my-auto text-center flex flex-col items-center">
+<span class="font-headline-sm text-headline-sm font-black uppercase tracking-tight text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] scale-105">
+                    IT HAPPENS IN
+                  </span>
+<span class="mt-1 px-3 py-1 bg-yellow-400 text-black font-black uppercase text-[26px] tracking-wider rounded-lg transform -rotate-2 shadow-lg inline-block">
+                    SECONDS! 🔥
+                  </span>
+<div class="mt-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-white font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">translate</span>
+<span>Auto 28+ Languages</span>
+</div>
+</div>
+<!-- Bottom Editor Controls inside Device UI -->
+<div class="relative z-10 mt-auto flex flex-col gap-2.5 pt-2">
+<!-- Timeline Micro Bar -->
+<div class="w-full flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-white/30 rounded-full overflow-hidden">
+<div class="w-2/3 h-full bg-secondary-container rounded-full"></div>
+</div>
+<span class="text-white/80 font-label-sm text-label-sm">00:32</span>
+</div>
+<!-- Direct Export Button on Phone Screen -->
+<div class="w-full py-2.5 rounded-full bg-primary text-on-primary flex items-center justify-center gap-2 font-label-md text-label-md font-bold shadow-md">
+<span class="material-symbols-outlined text-[18px]">save_alt</span>
+<span>Download to Gallery</span>
+</div>
+</div>
+</div>
+<!-- Android Home Indicator Bar -->
+<div class="w-full py-2 flex items-center justify-center z-20">
+<div class="w-24 h-1 bg-white/40 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Floating Badges Layered Outside Handset -->
+<!-- Card 1: 0s Queue -->
+<div class="absolute -top-4 -left-6 sm:-left-12 bg-surface-container-lowest/95 backdrop-blur-md p-3.5 rounded-2xl shadow-xl flex items-center gap-3 max-w-[210px] animate-bounce [animation-duration:4s]">
+<div class="w-9 h-9 rounded-xl bg-secondary/15 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[22px]">timer_off</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-bold text-on-surface leading-tight">0s Queue Time</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Distributed GPU Nodes</span>
+</div>
+</div>
+<!-- Card 2: Smart Face Re-Framing -->
+<div class="absolute bottom-16 -right-6 sm:-right-10 bg-surface-container-lowest/95 backdrop-blur-md p-3.5 rounded-2xl shadow-xl flex items-center gap-3 max-w-[220px]">
+<div class="w-9 h-9 rounded-xl bg-primary/15 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[22px]">center_focus_strong</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-bold text-on-surface leading-tight">Smart 9:16 Crop</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Speaker Detection</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- 2. WHY 100% FREE? (GUARANTEE & TRANSPARENCY SECTION) -->
+<section class="w-full bg-surface-container-low py-20">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+<div class="max-w-xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm uppercase font-bold tracking-wider mb-3">
+<span class="material-symbols-outlined text-[16px]">lock_open</span>
+<span>Radical Creator Generosity</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">
+            Why is ClipViral 100% Free Forever?
+          </h2>
+<p class="mt-3 font-body-lg text-body-lg text-on-surface-variant">
+            Other platforms charge $39/mo and hide behind token paywalls. We believe every creator deserves viral discovery without economic friction.
+          </p>
+</div>
+<div class="mt-4 md:mt-0 flex items-center gap-2 text-primary font-label-lg text-label-lg font-bold">
+<span class="material-symbols-outlined text-[20px]">volunteer_activism</span>
+<span>Open-Source Community Model</span>
+</div>
+</div>
+<!-- Bento-style Transparency Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div>
+<div class="w-12 h-12 rounded-2xl bg-primary-fixed flex items-center justify-center text-primary mb-5">
+<span class="material-symbols-outlined text-[28px]">all_inclusive</span>
+</div>
+<h3 class="font-title-lg text-title-lg font-bold text-on-surface">No Credit Limits</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+              Process unlimited hours of video every day. No minute tokens, no video credits, and no "upgrade to unlock longer files" popups.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t-0 bg-surface-container-low/60 -mx-6 -mb-6 p-4 px-6 rounded-b-2xl">
+<span class="font-label-sm text-label-sm font-semibold text-primary">Uncapped Exports</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div>
+<div class="w-12 h-12 rounded-2xl bg-secondary-fixed flex items-center justify-center text-on-secondary-container mb-5">
+<span class="material-symbols-outlined text-[28px]">branding_watermark</span>
+</div>
+<h3 class="font-title-lg text-title-lg font-bold text-on-surface">Zero Watermarks</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+              Every short exported belongs strictly to you. No ugly corner logos, no "Created with ClipViral" overlays, clean and monetization-ready.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t-0 bg-surface-container-low/60 -mx-6 -mb-6 p-4 px-6 rounded-b-2xl">
+<span class="font-label-sm text-label-sm font-semibold text-secondary">100% Brand Clean</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div>
+<div class="w-12 h-12 rounded-2xl bg-surface-container-highest flex items-center justify-center text-on-surface mb-5">
+<span class="material-symbols-outlined text-[28px]">no_accounts</span>
+</div>
+<h3 class="font-title-lg text-title-lg font-bold text-on-surface">No Sign-Up Required</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+              Open the Android APK and start clipping in 3 seconds. Zero emails captured, no passwords to forget, no marketing spam in your inbox.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t-0 bg-surface-container-low/60 -mx-6 -mb-6 p-4 px-6 rounded-b-2xl">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Direct Device Processing</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+<div>
+<div class="w-12 h-12 rounded-2xl bg-tertiary-fixed flex items-center justify-center text-tertiary mb-5">
+<span class="material-symbols-outlined text-[28px]">hub</span>
+</div>
+<h3 class="font-title-lg text-title-lg font-bold text-on-surface">Hybrid Edge Compute</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+              Powered by lightweight open-source Whisper transcription models and decentralized compute nodes. Zero enterprise SaaS overhead.
+            </p>
+</div>
+<div class="mt-6 pt-4 border-t-0 bg-surface-container-low/60 -mx-6 -mb-6 p-4 px-6 rounded-b-2xl">
+<span class="font-label-sm text-label-sm font-semibold text-tertiary">Community Powered</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. HOW IT WORKS (3 STREAMLINED STEPS) -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 py-24 w-full">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm uppercase font-bold tracking-wider mb-3">
+<span class="material-symbols-outlined text-[16px]">speed</span>
+<span>Lightning Frictionless Flow</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">
+        From Full Episode to 10 Viral Shorts in 3 Steps
+      </h2>
+<p class="mt-3 font-body-lg text-body-lg text-on-surface-variant">
+        No complicated timeline scrubbing, no manual keyframing. ClipViral's pipeline does the heavy lifting right on your Android phone.
+      </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 relative">
+<!-- Step 1 -->
+<div class="bg-surface-container rounded-2xl p-8 flex flex-col justify-between relative shadow-sm hover:shadow-md transition-all">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="w-10 h-10 rounded-full bg-primary text-on-primary font-title-lg text-title-lg font-black flex items-center justify-center">1</span>
+<span class="material-symbols-outlined text-[32px] text-primary">link</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Paste Any Long Video</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+            Drop in any public YouTube, Twitch broadcast, TikTok live, or upload an MP4/MOV file directly from your Android phone's storage.
+          </p>
+</div>
+<div class="mt-8 p-3.5 rounded-xl bg-surface-container-lowest shadow-inner flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]">content_paste</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">https://youtube.com/watch?v=Ep904...</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container rounded-2xl p-8 flex flex-col justify-between relative shadow-sm hover:shadow-md transition-all">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="w-10 h-10 rounded-full bg-primary text-on-primary font-title-lg text-title-lg font-black flex items-center justify-center">2</span>
+<span class="material-symbols-outlined text-[32px] text-primary">psychology</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">AI Scores &amp; Auto-Frames</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+            Our engine scans conversational sentiment spikes, extracts 30–60s hooks, applies dynamic face-tracking 9:16 pan, and adds Hormozi captions.
+          </p>
+</div>
+<div class="mt-8 p-3.5 rounded-xl bg-surface-container-lowest shadow-inner flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-ping"></span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Generating 8 Viral Clips</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">Score 98.4%</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container rounded-2xl p-8 flex flex-col justify-between relative shadow-sm hover:shadow-md transition-all">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="w-10 h-10 rounded-full bg-primary text-on-primary font-title-lg text-title-lg font-black flex items-center justify-center">3</span>
+<span class="material-symbols-outlined text-[32px] text-primary">download_for_offline</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Export 1080p to Gallery</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+            Clips render seamlessly into your phone's native <code class="font-label-sm text-label-sm bg-surface-variant px-1.5 py-0.5 rounded text-primary">/DCIM/ClipViral/</code> folder, ready to publish onto Reels, Shorts, and TikTok with zero watermarks.
+          </p>
+</div>
+<div class="mt-8 p-3.5 rounded-xl bg-primary text-on-primary flex items-center justify-between shadow-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span class="font-label-md text-label-md font-bold">Exported to Gallery</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-primary/80">1080p • 60fps</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. FEATURE MATRIX / COMPARISON TABLE -->
+<section class="w-full bg-surface-container-low py-20">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="text-center max-w-2xl mx-auto mb-14">
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">
+          ClipViral vs. Subscription SaaS Clippers
+        </h2>
+<p class="mt-3 font-body-lg text-body-lg text-on-surface-variant">
+          See why creators are deleting their $40/month web tool subscriptions and switching to native Android APK processing.
+        </p>
+</div>
+<!-- Elevated Material Table Container -->
+<div class="bg-surface-container-lowest rounded-3xl shadow-md overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[640px]">
+<thead>
+<tr class="bg-surface-container-high/60 text-on-surface">
+<th class="py-5 px-6 font-title-md text-title-md font-bold">Capabilities</th>
+<th class="py-5 px-6 font-headline-sm text-headline-sm font-extrabold text-primary bg-primary-fixed/40">
+                ClipViral (Android)
+              </th>
+<th class="py-5 px-6 font-title-md text-title-md font-medium text-on-surface-variant">OpusClip</th>
+<th class="py-5 px-6 font-title-md text-title-md font-medium text-on-surface-variant">Klap / Vidyo.ai</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-body-md text-body-md">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 font-semibold">Monthly Cost</td>
+<td class="py-4 px-6 font-bold text-primary bg-primary-fixed/20">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-on-primary font-label-md text-label-md">
+                  $0 / Free Forever
+                </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">$29.00 / month</td>
+<td class="py-4 px-6 text-on-surface-variant">$39.00 / month</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 font-semibold">Export Watermarks</td>
+<td class="py-4 px-6 font-bold text-secondary bg-primary-fixed/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">check_circle</span>
+<span>100% Watermark-Free</span>
+</div>
+</td>
+<td class="py-4 px-6 text-error flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+<span>Watermarked on Free</span>
+</td>
+<td class="py-4 px-6 text-error">
+<span class="inline-flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+                  Forced Watermark
+                </span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 font-semibold">Direct Gallery Export</td>
+<td class="py-4 px-6 font-bold text-primary bg-primary-fixed/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">smartphone</span>
+<span>Direct to /DCIM/ folder</span>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Cloud download zip only</td>
+<td class="py-4 px-6 text-on-surface-variant">Desktop browser required</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 font-semibold">Caption Languages</td>
+<td class="py-4 px-6 font-bold text-primary bg-primary-fixed/20">
+<span>28+ Languages (Free)</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Limited on tier 1</td>
+<td class="py-4 px-6 text-on-surface-variant">English-only standard</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 font-semibold">Account / Card Needed</td>
+<td class="py-4 px-6 font-bold text-primary bg-primary-fixed/20">
+<span class="text-secondary font-bold">None • Zero Sign-Up</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Requires Card for Trial</td>
+<td class="py-4 px-6 text-on-surface-variant">Mandatory Account</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 font-semibold">Max Resolution</td>
+<td class="py-4 px-6 font-bold text-primary bg-primary-fixed/20">
+<span>1080p 60fps Native</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">720p (Free limit)</td>
+<td class="py-4 px-6 text-on-surface-variant">720p (Free limit)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- 5. DOWNLOAD OPTIONS & INSTALLATION GUIDE -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 py-24 w-full" id="download-options">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm uppercase font-bold tracking-wider mb-3">
+<span class="material-symbols-outlined text-[16px]">install_mobile</span>
+<span>Multiple Installation Methods</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">
+        Choose Your Download Channel
+      </h2>
+<p class="mt-3 font-body-lg text-body-lg text-on-surface-variant">
+        Download the verified APK directly for the freshest features or get notified for the Google Play Store rollout.
+      </p>
+</div>
+<!-- 3 Distribution Method Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Option A: Direct APK -->
+<div class="relative bg-surface-container-lowest rounded-3xl p-8 flex flex-col justify-between shadow-lg shadow-primary/10">
+<!-- Recommended Ribbon -->
+<div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm uppercase font-bold tracking-wider shadow">
+          Fastest &amp; Recommended
+        </div>
+<div>
+<div class="w-14 h-14 rounded-2xl bg-primary-fixed flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-[32px]">apk_install</span>
+</div>
+<h3 class="font-title-lg text-title-lg font-bold text-on-surface">Option A: Direct APK</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+            Full-featured build with decentralized GPU access, background audio-ripping, and automated gallery saving.
+          </p>
+<div class="mt-6 flex flex-col gap-2 p-3 bg-surface-container-low rounded-xl font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex justify-between">
+<span>Version:</span>
+<strong class="text-on-surface">v2.4 (Latest Stable)</strong>
+</div>
+<div class="flex justify-between">
+<span>Size:</span>
+<strong class="text-on-surface">48.2 MB</strong>
+</div>
+<div class="flex justify-between items-center">
+<span>Checksum:</span>
+<span class="font-mono text-outline truncate max-w-[140px]">sha256:7f9a2c...</span>
+</div>
+</div>
+</div>
+<div class="mt-8">
+<a class="w-full py-4 rounded-full bg-primary text-on-primary font-title-md text-title-md font-bold flex items-center justify-center gap-2 shadow-md hover:bg-primary-container transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span>Download APK (48 MB)</span>
+</a>
+</div>
+</div>
+<!-- Option B: Play Store -->
+<div class="bg-surface-container-lowest rounded-3xl p-8 flex flex-col justify-between shadow-sm">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-secondary-fixed flex items-center justify-center text-secondary mb-6">
+<span class="material-symbols-outlined text-[32px]">shopping_bag</span>
+</div>
+<h3 class="font-title-lg text-title-lg font-bold text-on-surface">Option B: Play Store</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+            Google Play Store rollout is currently in closed early access testing. Pre-register to receive notification when open.
+          </p>
+<div class="mt-6 p-4 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-2 text-secondary font-label-md text-label-md font-bold mb-1">
+<span class="material-symbols-outlined text-[18px]">update</span>
+<span>Rolling Out This Month</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Google review pending compliance checks for on-device ML model pipelines.
+            </p>
+</div>
+</div>
+<div class="mt-8">
+<button class="w-full py-4 rounded-full bg-surface-container-high text-on-surface font-title-md text-title-md font-semibold flex items-center justify-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">notification_add</span>
+<span>Pre-Register on Google Play</span>
+</button>
+</div>
+</div>
+<!-- Option C: Web Beta -->
+<div class="bg-surface-container-lowest rounded-3xl p-8 flex flex-col justify-between shadow-sm">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-surface-container-highest flex items-center justify-center text-on-surface mb-6">
+<span class="material-symbols-outlined text-[32px]">language</span>
+</div>
+<h3 class="font-title-lg text-title-lg font-bold text-on-surface">Option C: Web Browser</h3>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">
+            Test on your desktop browser. Suitable for Chromebooks, PCs, and Macs running Chromium or Firefox.
+          </p>
+<div class="mt-6 p-4 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-2 text-primary font-label-md text-label-md font-bold mb-1">
+<span class="material-symbols-outlined text-[18px]">desktop_windows</span>
+<span>WebAssembly Engine</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Lightweight browser preview with WebGPU acceleration. No install required.
+            </p>
+</div>
+</div>
+<div class="mt-8">
+<a class="w-full py-4 rounded-full bg-surface-container-low text-primary font-title-md text-title-md font-bold flex items-center justify-center gap-2 hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">open_in_new</span>
+<span>Launch Web Studio</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Quick 3-Step APK Installation Notice -->
+<div class="mt-12 bg-surface-container p-6 sm:p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[26px]">help</span>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg font-bold text-on-surface">New to Android APK Sideloading?</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">It takes 10 seconds: Download file → Tap notification → Tap 'Install' (Allow unknown sources if prompted).</p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="font-label-sm text-label-sm px-3 py-1.5 rounded-full bg-surface-container-lowest text-secondary font-bold">100% Virus-Free Verified</span>
+</div>
+</div>
+</section>
+<!-- 6. CREATOR TESTIMONIALS & STATS -->
+<section class="w-full bg-surface-container-low py-20">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<!-- Section Header with Stats -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16">
+<div class="lg:col-span-7">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm uppercase font-bold tracking-wider mb-3">
+<span class="material-symbols-outlined text-[16px]">reviews</span>
+<span>Creator Proof</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">
+            Trusted by 85,000+ YouTubers, Streamers &amp; Podcast Producers
+          </h2>
+</div>
+<div class="lg:col-span-5 grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-2xl">
+<span class="font-headline-md text-headline-md font-extrabold text-primary">2.4M+</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Shorts Rendered</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-2xl">
+<span class="font-headline-md text-headline-md font-extrabold text-secondary">$0.00</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Charged to Creators</p>
+</div>
+</div>
+</div>
+<!-- Testimonial Cards Mosaic -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Testimonial 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex text-tertiary mb-4">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+              "I canceled my $39/mo Opus subscription. ClipViral runs on my Galaxy S23 Ultra, detects the actual punchlines from my 2-hour podcasts, and gives me 10 ready-to-post shorts in under 5 minutes."
+            </p>
+</div>
+<div class="mt-6 flex items-center gap-3 pt-4 border-t-0 bg-surface-container-low/50 -mx-6 -mb-6 p-4 px-6 rounded-b-3xl">
+<div class="w-10 h-10 rounded-full bg-cover bg-center" data-alt="Portrait photo of a young male tech creator wearing studio headphones, friendly smile, crisp soft studio lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAzYcNVWM2MKYij9GcbR-4LQAoyRifsLlvcsMpGuqXcmJz86SX8lqNHOghJ4eHAgSWN0a0t_sLzHXNv0mYqYmKCpmjdPD9p-WbHXyKdhmgQluI49f4fzakQJx9AnZm1-ne4omg5sllB2cYNqjJlvPfMeKJrbz3U9VP42dLPkCy4jn2xzRnq7eS7wyHxl95PlzXk4tUchbLKcXmy44oZjpWV6z7ypENSuU6MyfRXdhY')"></div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-bold text-on-surface">Marcus Vance</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Host, The Tech Decode (420k Subs)</span>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex text-tertiary mb-4">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+              "The Hormozi yellow caption pop animation is indistinguishable from my manual Premiere Pro presets. Having it auto-generate for zero dollars directly on Android is unbelievable."
+            </p>
+</div>
+<div class="mt-6 flex items-center gap-3 pt-4 border-t-0 bg-surface-container-low/50 -mx-6 -mb-6 p-4 px-6 rounded-b-3xl">
+<div class="w-10 h-10 rounded-full bg-cover bg-center" data-alt="Portrait photo of an energetic female Twitch streamer with neon gaming studio backdrop, modern aesthetic, professional headshot" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBzGi4t4bw6hrnEJXIbyIVar-vBc6vSspHVBp-pMfjQEVdE41scX9qNIJdf-xXel_9IEfDgrfIzQJDoqXIH9ZrwJ6UIZ9pHuo93DLCX42KY7WbqtO0R-_bBWTLbNJgVoIgUgpabFQDkWc6w7vux53HCmk3GsSSos5t7sGTeKpIzaSDaTmxB_A3N9Bbz3ZnKYjLWZP6sDtOHO4TXfGRqyrmFpqftDgLS8bLO7pjmd1k')"></div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-bold text-on-surface">Elena Rostova</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Gaming Streamer &amp; TikToker</span>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex text-tertiary mb-4">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+              "No credit limits is the true game changer. On other apps I would constantly calculate if a clip was 'worth' 15 credits. Here I generate 30 variations and pick the top 3."
+            </p>
+</div>
+<div class="mt-6 flex items-center gap-3 pt-4 border-t-0 bg-surface-container-low/50 -mx-6 -mb-6 p-4 px-6 rounded-b-3xl">
+<div class="w-10 h-10 rounded-full bg-cover bg-center" data-alt="Portrait photo of a confident marketing agency founder in modern office space, thoughtful expression, warm directional lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBBHIGMM69Y2PLKZzUSSuVxZI_QCjvrMw07aUa9muDYAOYGvCF8hRKO4MeKA-g-7cSXDZgjk_ilkYGs-xt8mm7Hunp1Aj-W-PORozFIElUYpMUEHmb90jzBk9r4ucZ91FN-6qcv_DB_0bIkt_fVSmbW-UOl2pjlBQChHIoLz-j8n_4QvLAECu0QnbSu4-kSt50yd0HrpFrbaVufu3rsOERnUXr7sH3ZowZLSuB8ajQ')"></div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-bold text-on-surface">David Chen</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Social Media Lead, ViralGrowth</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. FREQUENTLY ASKED QUESTIONS (ACCORDION) -->
+<section class="max-w-4xl mx-auto px-6 lg:px-12 py-24 w-full">
+<div class="text-center mb-14">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm uppercase font-bold tracking-wider mb-3">
+<span class="material-symbols-outlined text-[16px]">quiz</span>
+<span>Clear Answers</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">
+        Frequently Asked Questions
+      </h2>
+<p class="mt-2 font-body-lg text-body-lg text-on-surface-variant">
+        Everything you need to know about safety, pricing, and compatibility.
+      </p>
+</div>
+<div class="flex flex-col gap-4">
+<!-- FAQ 1 -->
+<details class="group bg-surface-container-lowest p-6 rounded-2xl shadow-sm open:shadow-md transition-shadow">
+<summary class="flex items-center justify-between font-title-lg text-title-lg font-bold text-on-surface cursor-pointer list-none">
+<span>Is ClipViral really 100% free with no hidden charges?</span>
+<span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Yes. ClipViral does not have a credit system, subscription tiers, or paid export locks. We leverage decentralized community GPU clusters and lightweight open-source transcription models, which keep our server costs negligible compared to traditional bloated enterprise platforms.
+        </p>
+</details>
+<!-- FAQ 2 -->
+<details class="group bg-surface-container-lowest p-6 rounded-2xl shadow-sm open:shadow-md transition-shadow">
+<summary class="flex items-center justify-between font-title-lg text-title-lg font-bold text-on-surface cursor-pointer list-none">
+<span>Does the free APK add any watermarks to exported shorts?</span>
+<span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Zero watermarks. None. Your exported videos are 100% clean 1080p 60fps MP4 files with your own branding, ready for direct monetization on YouTube Shorts, Instagram Reels, and TikTok Creator Rewards.
+        </p>
+</details>
+<!-- FAQ 3 -->
+<details class="group bg-surface-container-lowest p-6 rounded-2xl shadow-sm open:shadow-md transition-shadow">
+<summary class="flex items-center justify-between font-title-lg text-title-lg font-bold text-on-surface cursor-pointer list-none">
+<span>Is downloading the direct APK safe for my Android phone?</span>
+<span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          ClipViral's APK is signed with an official cryptographic keystore and is verified safe by Google Play Protect. We provide a public SHA-256 hash with every release for verification. The app requests only storage permissions strictly necessary to write rendered videos into your /DCIM/ folder.
+        </p>
+</details>
+<!-- FAQ 4 -->
+<details class="group bg-surface-container-lowest p-6 rounded-2xl shadow-sm open:shadow-md transition-shadow">
+<summary class="flex items-center justify-between font-title-lg text-title-lg font-bold text-on-surface cursor-pointer list-none">
+<span>What video sources and formats can I convert?</span>
+<span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          You can paste URLs from YouTube (standard videos, live streams), Twitch VODs, TikTok, Twitter/X, and direct podcast feeds. You can also import any local video file (MP4, MKV, MOV, WEBM) stored on your Android device up to 4 hours in length.
+        </p>
+</details>
+<!-- FAQ 5 -->
+<details class="group bg-surface-container-lowest p-6 rounded-2xl shadow-sm open:shadow-md transition-shadow">
+<summary class="flex items-center justify-between font-title-lg text-title-lg font-bold text-on-surface cursor-pointer list-none">
+<span>How does the auto multi-language caption engine work?</span>
+<span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Our Whisper-based speech recognition automatically identifies the spoken language across 28+ dialects (including Spanish, Portuguese, Hindi, French, German, Japanese, and Korean) and generates frame-accurate kinetic word-by-word highlights styled after MrBeast and Alex Hormozi.
+        </p>
+</details>
+</div>
+</section>
+<!-- 8. FINAL HIGH-IMPACT CTA BANNER -->
+<section class="max-w-7xl mx-auto px-6 lg:px-12 pb-24 w-full">
+<div class="relative rounded-3xl bg-gradient-to-br from-primary to-inverse-surface p-10 sm:p-16 text-on-primary overflow-hidden shadow-2xl">
+<!-- Decorative Background Light Burst -->
+<div class="absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-secondary/30 blur-3xl pointer-events-none"></div>
+<div class="absolute top-0 right-1/3 w-64 h-64 rounded-full bg-tertiary/20 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 max-w-3xl flex flex-col items-center sm:items-start text-center sm:text-left">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-on-primary/10 backdrop-blur-md text-on-primary font-label-sm text-label-sm uppercase font-bold tracking-wider mb-6">
+<span class="material-symbols-outlined text-[16px] text-secondary-container">rocket_launch</span>
+<span>Zero Sign-Up • Instant Access</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg sm:text-[42px] sm:leading-[48px] font-extrabold tracking-tight">
+          Start Creating Viral Shorts in Under 60 Seconds.
+        </h2>
+<p class="mt-4 font-body-lg text-body-lg text-on-primary/80 max-w-xl">
+          Download the free Android APK, paste your first link, and save 1080p clips with animated captions directly to your phone gallery.
+        </p>
+<!-- CTAs in Banner -->
+<div class="mt-8 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+<a class="w-full sm:w-auto px-8 py-4 rounded-full bg-surface-container-lowest text-primary font-title-lg text-title-lg font-bold flex items-center justify-center gap-3 shadow-xl hover:bg-surface-container-low transition-all" href="#download-options">
+<span class="material-symbols-outlined text-[24px]">download</span>
+<span>Download Free APK for Android</span>
+</a>
+<a class="w-full sm:w-auto px-6 py-4 rounded-full bg-on-primary/10 hover:bg-on-primary/20 backdrop-blur-md text-on-primary font-title-md text-title-md font-semibold flex items-center justify-center gap-2 transition-colors" href="#download-options">
+<span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+<span>Scan QR Code</span>
+</a>
+</div>
+<!-- Compatibility Spec Footer -->
+<div class="mt-8 flex items-center gap-3 text-on-primary/70 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary-container">android</span>
+<span>Compatible with Android 10, 11, 12, 13, 14, 15 (ARM64-v8a Architecture)</span>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-low mt-space-xl"><div class="max-w-7xl mx-auto px-6 lg:px-12 py-space-xl flex flex-col gap-space-lg"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg items-start"><div class="flex flex-col gap-space-sm"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">auto_videocam</span></div><span class="font-headline-sm text-headline-sm text-on-surface font-bold">ClipViral</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs">Transform long-form broadcasts and podcasts into high-impact viral shorts natively on Android with zero cloud queues.</p><div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm w-fit"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span>Engine v2.4 Active</span></div></div><div class="flex flex-col gap-2"><span class="font-title-md text-title-md text-on-surface font-semibold">System Verification</span><div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm"><span class="material-symbols-outlined text-secondary text-[20px]">android</span><span>Android 10.0+ (ARM64-v8a)</span></div><div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm"><span class="material-symbols-outlined text-secondary text-[20px]">verified_user</span><span>Google Play Protect Verified</span></div><div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm"><span class="material-symbols-outlined text-secondary text-[20px]">code</span><span>Open-Source on GitHub</span></div></div><div class="flex flex-col gap-2"><span class="font-title-md text-title-md text-on-surface font-semibold">Product</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="features" href="#">Features &amp; Hooks</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="how-it-works" href="#">How It Works</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="free-guarantee" href="#">Free Forever Model</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="faq" href="#">Frequent Questions</a></div><div class="flex flex-col gap-2"><span class="font-title-md text-title-md text-on-surface font-semibold">Legal &amp; Trust</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="terms-of-service" href="#">Terms of Service</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="security-manifest" href="#">Security &amp; Permissions</a><span class="font-label-sm text-label-sm text-outline mt-2">Hash: sha256:7f4a9b...</span></div></div><div class="w-full h-px bg-surface-variant"></div><div class="flex flex-col sm:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-on-surface-variant"><p>© 2024 ClipViral Technologies Inc. Free &amp; open viral shorts generation.</p><div class="flex items-center gap-space-md"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface"><span class="material-symbols-outlined text-[14px] text-primary">security</span><span>100% On-Device Engine</span></span></div></div></div></footer></body></html>
