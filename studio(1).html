@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131d">
+<title>ClipViral Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0f18;--panel:#171c29;--muted:#aab3c5;--accent:#7c5cff;--line:#2b3447}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f7fb;font:15px system-ui,Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#7c5cff,#22c6b8);display:grid;place-items:center;font-weight:900}
+h1{font-size:22px;margin:0}p{color:var(--muted);line-height:1.5;margin:5px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0}
+h2{font-size:16px;margin:0 0 13px}.pick{display:block;width:100%;padding:14px;border:1px dashed #65708a;border-radius:12px;text-align:center;color:#fff;background:#20283a}
+input[type=file]{display:none}video{width:100%;max-height:360px;background:#05070b;border-radius:12px;margin-top:14px}
+.row{display:flex;justify-content:space-between;gap:12px;margin:13px 0 7px;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--accent)}button,.download{border:0;border-radius:12px;background:var(--accent);color:white;padding:13px 16px;font-weight:700;font-size:15px;width:100%;cursor:pointer;text-decoration:none;display:block;text-align:center}
+button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#2a3347;margin-top:9px}
+.status{font-size:13px;color:var(--muted);margin-top:10px;min-height:20px;overflow-wrap:anywhere}
+.progress{height:7px;background:#30384a;border-radius:20px;overflow:hidden;margin-top:10px}.bar{height:100%;width:0;background:#22c6b8;transition:width .2s}
+.note{font-size:12px;color:#aab3c5}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><div class="logo">CV</div><div><h1>ClipViral Studio</h1><p>Trim your video on your device</p></div></div>
+ <section class="card">
+  <h2>1. Choose a video</h2>
+  <label class="pick" for="videoFile">＋ Select video from phone</label>
+  <input id="videoFile" type="file" accept="video/*">
+  <video id="preview" controls playsinline class="hidden"></video>
+  <div id="fileInfo" class="status">No video selected yet.</div>
+ </section>
+ <section class="card">
+  <h2>2. Select the clip</h2>
+  <div class="row"><label for="start">Start time</label><strong id="startLabel">0.0 s</strong></div>
+  <input id="start" type="range" min="0" max="1" step="0.1" value="0" disabled>
+  <div class="row"><label for="end">End time</label><strong id="endLabel">0.0 s</strong></div>
+  <input id="end" type="range" min="0" max="1" step="0.1" value="1" disabled>
+  <div class="row"><span>Selected duration</span><strong id="durationLabel">0.0 s</strong></div>
+  <button id="previewClip" class="secondary" disabled>Preview selection</button>
+ </section>
+ <section class="card">
+  <h2>3. Export MP4</h2>
+  <button id="export" disabled>Export trimmed MP4</button>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div id="status" class="status">Select a video to get started.</div>
+  <a id="download" class="download hidden" download="clipviral-clip.mp4">Download your MP4</a>
+  <p class="note">Processing happens in your browser. Keep this page open while exporting. Large videos may use a lot of phone memory; start with a short 10–30 second video.</p>
+ </section>
+</main>
+<script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const fileInput=$('videoFile'), video=$('preview'), start=$('start'), end=$('end');
+let selectedFile=null, ffmpeg=null, engineReady=false, outputUrl=null;
+const fmt=n=>Number(n).toFixed(1);
+function updateTimes(){
+ const a=Number(start.value), b=Number(end.value);
+ $('startLabel').textContent=fmt(a)+' s';
+ $('endLabel').textContent=fmt(b)+' s';
+ $('durationLabel').textContent=fmt(Math.max(0,b-a))+' s';
+}
+fileInput.addEventListener('change',()=>{
+ const f=fileInput.files && fileInput.files[0]; if(!f)return;
+ if(!f.type.startsWith('video/')){ $('fileInfo').textContent='Please choose a video file.';return; }
+ selectedFile=f; video.src=URL.createObjectURL(f); video.classList.remove('hidden');
+ $('fileInfo').textContent=f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB';
+ $('status').textContent='Loading video preview…'; $('download').classList.add('hidden');
+ $('export').disabled=true; $('previewClip').disabled=true;
+ video.onloadedmetadata=()=>{
+  const d=video.duration;
+  if(!Number.isFinite(d)||d<=0){$('status').textContent='Could not read this video duration.';return;}
+  start.max=String(d);end.max=String(d);start.value='0';end.value=String(d);
+  start.disabled=false;end.disabled=false;$('previewClip').disabled=false;
+  updateTimes();$('status').textContent='Ready. Choose your start and end points, then export.';
+  $('export').disabled=false;
+ };
+});
+start.addEventListener('input',()=>{if(Number(start.value)>=Number(end.value))end.value=String(Math.min(Number(start.max),Number(start.value)+0.1));updateTimes();});
+end.addEventListener('input',()=>{if(Number(end.value)<=Number(start.value))start.value=String(Math.max(0,Number(end.value)-0.1));updateTimes();});
+$('previewClip').addEventListener('click',()=>{
+ const a=Number(start.value),b=Number(end.value);
+ if(b<=a){$('status').textContent='End time must be after start time.';return;}
+ video.currentTime=a;video.play().catch(()=>{});
+ const stop=()=>{if(video.currentTime>=b){video.pause();video.removeEventListener('timeupdate',stop);}};
+ video.addEventListener('timeupdate',stop);
+});
+async function loadEngine(){
+ if(engineReady)return;
+ $('status').textContent='Loading video engine… First load needs an internet connection.';
+ const {FFmpeg}=FFmpegWASM;
+ ffmpeg=new FFmpeg();
+ ffmpeg.on('log',({message})=>{if(message) $('status').textContent=message.slice(-180);});
+ ffmpeg.on('progress',({progress})=>{$('bar').style.width=Math.max(0,Math.min(100,progress*100))+'%';});
+ const base='https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';
+ const coreURL=await FFmpegWASM.toBlobURL(base+'/ffmpeg-core.js','text/javascript');
+ const wasmURL=await FFmpegWASM.toBlobURL(base+'/ffmpeg-core.wasm','application/wasm');
+ await ffmpeg.load({coreURL,wasmURL});
+ engineReady=true;
+}
+$('export').addEventListener('click',async()=>{
+ if(!selectedFile)return;
+ const a=Number(start.value),b=Number(end.value);
+ if(b<=a){$('status').textContent='End time must be after start time.';return;}
+ if(b-a>300){$('status').textContent='For this first test, please export a clip of 5 minutes or less.';return;}
+ $('export').disabled=true;$('download').classList.add('hidden');$('bar').style.width='0%';
+ try{
+  await loadEngine();
+  $('status').textContent='Preparing video…';
+  const inputName='input-video';
+  const outputName='clipviral-output.mp4';
+  const data=new Uint8Array(await selectedFile.arrayBuffer());
+  await ffmpeg.writeFile(inputName,data);
+  $('status').textContent='Exporting MP4… Please keep this page open.';
+  await ffmpeg.exec(['-ss',String(a),'-i',inputName,'-t',String(b-a),'-c:v','libx264','-preset','ultrafast','-crf','23','-c:a','aac','-b:a','128k','-movflags','+faststart',outputName]);
+  const out=await ffmpeg.readFile(outputName);
+  const blob=new Blob([out.buffer],{type:'video/mp4'});
+  if(outputUrl)URL.revokeObjectURL(outputUrl);
+  outputUrl=URL.createObjectURL(blob);
+  $('download').href=outputUrl;$('download').classList.remove('hidden');
+  $('status').textContent='Export complete! Your trimmed MP4 is ready.';
+  $('bar').style.width='100%';
+  await ffmpeg.deleteFile(inputName);await ffmpeg.deleteFile(outputName);
+ }catch(err){
+  $('status').textContent='Export failed: '+(err && err.message ? err.message : String(err))+' — try a shorter/smaller MP4.';
+ }finally{$('export').disabled=false;}
+});
+</script>
+</body>
+</html>
