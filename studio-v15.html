@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131d">
+<title>ClipViral Studio v15</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0f18;--panel:#171c29;--muted:#aab3c5;--accent:#7c5cff;--line:#2b3447}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f7fb;font:15px system-ui,Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#7c5cff,#22c6b8);display:grid;place-items:center;font-weight:900}
+h1{font-size:22px;margin:0}p{color:var(--muted);line-height:1.5;margin:5px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0}
+h2{font-size:16px;margin:0 0 13px}.pick{display:block;width:100%;padding:14px;border:1px dashed #65708a;border-radius:12px;text-align:center;color:#fff;background:#20283a}
+input[type=file]{display:none}video{width:100%;max-height:360px;background:#05070b;border-radius:12px;margin-top:14px}
+.row{display:flex;justify-content:space-between;gap:12px;margin:13px 0 7px;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+button,.download{border:0;border-radius:12px;background:var(--accent);color:white;padding:13px 16px;font-weight:700;font-size:15px;width:100%;cursor:pointer;text-decoration:none;display:block;text-align:center}
+button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#2a3347;margin-top:9px}
+.status{font-size:13px;color:var(--muted);margin-top:10px;min-height:20px;overflow-wrap:anywhere}
+.progress{height:7px;background:#30384a;border-radius:20px;overflow:hidden;margin-top:10px}
+.bar{height:100%;width:0;background:#22c6b8;transition:width .2s}.note{font-size:12px;color:#aab3c5}
+.hidden{display:none!important}.downloadList a{display:block;background:#20283a;color:#fff;padding:11px 13px;border-radius:10px;margin-top:8px;text-decoration:none;font-weight:600}.suggestion{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;background:#20283a;border-radius:12px;margin-top:9px}
+.suggestion button{width:auto;min-width:92px;padding:9px 12px;font-size:13px}.muted{color:var(--muted);font-size:12px}
+select{background:#20283a;color:white;border:1px solid #65708a;border-radius:9px;padding:8px}
+</style>
+</head>
+<body><main>
+<div class="top"><div class="logo">CV</div><div><h1>ClipViral Studio v15</h1><p>Find moments and trim videos on your device</p></div></div>
+
+<section class="card"><h2>1. Choose a video</h2>
+<label class="pick" for="videoFile">＋ Select video from phone</label>
+<input id="videoFile" type="file" accept="video/*">
+<video id="preview" controls playsinline class="hidden"></video>
+<div id="fileInfo" class="status">No video selected yet.</div></section>
+
+<section class="card"><h2>2. Auto-detect highlight moments</h2>
+<p class="note">Scans audio loudness on your device and suggests energetic sections. It does not understand speech or guarantee viral moments.</p>
+<div class="row"><label for="clipLength">Suggested clip length</label>
+<select id="clipLength"><option value="10">10 seconds</option><option value="15" selected>15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></div>
+<button id="detect" disabled>✨ Find highlight moments</button>
+<div id="detectStatus" class="status">Choose a video to begin.</div>
+<div id="suggestions"></div>
+<button id="exportAll" class="secondary" disabled>📦 Export all suggestions (Fast)</button>
+<div id="batchResults" class="status"></div>
+</section>
+
+<section class="card"><h2>3. Select the clip</h2>
+<div class="row"><label for="start">Start time</label><strong id="startLabel">0.0 s</strong></div>
+<input id="start" type="range" min="0" max="1" step="0.1" value="0" disabled>
+<div class="row"><label for="end">End time</label><strong id="endLabel">0.0 s</strong></div>
+<input id="end" type="range" min="0" max="1" step="0.1" value="1" disabled>
+<div class="row"><span>Selected duration</span><strong id="durationLabel">0.0 s</strong></div>
+<button id="previewClip" class="secondary" disabled>Preview selection</button></section>
+
+<section class="card"><h2>4. Export MP4</h2>
+<button id="exportFast" disabled>⚡ Fast export (no re-encoding)</button>
+<button id="export" class="secondary" disabled>Accurate export (re-encode)</button>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="status" class="status">Select a video to get started.</div>
+<a id="download" class="download hidden" download="clipviral-clip.mp4">Download your MP4</a>
+<p class="note">First export downloads the FFmpeg engine. Processing happens in your browser; keep this page open. Fast export may shift boundaries slightly to nearby keyframes.</p>
+</section>
+</main>
+
+<script src="./ffmpeg.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/umd/index.js"></script>
+<script>
+const $=id=>document.getElementById(id),fileInput=$('videoFile'),video=$('preview'),start=$('start'),end=$('end');
+let selectedFile=null,ffmpeg=null,engineReady=false,outputUrl=null,suggestedClips=[];
+const fmt=n=>Number(n).toFixed(1);
+function updateTimes(){
+ const a=Number(start.value),b=Number(end.value);
+ $('startLabel').textContent=fmt(a)+' s';$('endLabel').textContent=fmt(b)+' s';
+ $('durationLabel').textContent=fmt(Math.max(0,b-a))+' s';
+}
+function setSelection(a,b){
+ const d=Number(video.duration)||0;
+ a=Math.max(0,Math.min(a,d));b=Math.max(a+0.2,Math.min(b,d));
+ start.value=String(a);end.value=String(b);updateTimes();
+}
+fileInput.addEventListener('change',()=>{
+ const f=fileInput.files&&fileInput.files[0];if(!f)return;
+ if(!f.type.startsWith('video/')){$('fileInfo').textContent='Please choose a video file.';return;}
+ selectedFile=f;video.src=URL.createObjectURL(f);video.classList.remove('hidden');
+ $('fileInfo').textContent=f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB';
+ $('status').textContent='Loading video preview…';$('detectStatus').textContent='Ready to scan audio.';
+ $('suggestions').innerHTML='';$('batchResults').innerHTML='';$('exportAll').disabled=true;suggestedClips=[];$('download').classList.add('hidden');
+ $('export').disabled=true;$('exportFast').disabled=true;$('previewClip').disabled=true;$('detect').disabled=true;
+ video.onloadedmetadata=()=>{
+  const d=video.duration;if(!Number.isFinite(d)||d<=0){$('status').textContent='Could not read this video duration.';return;}
+  start.max=String(d);end.max=String(d);start.value='0';end.value=String(d);
+  start.disabled=false;end.disabled=false;$('previewClip').disabled=false;
+  $('detect').disabled=false;updateTimes();$('status').textContent='Ready. Choose a section or detect highlights.';
+  $('export').disabled=false;$('exportFast').disabled=false;
+ };
+});
+start.addEventListener('input',()=>{if(Number(start.value)>=Number(end.value))end.value=String(Math.min(Number(start.max),Number(start.value)+0.1));updateTimes();});
+end.addEventListener('input',()=>{if(Number(end.value)<=Number(start.value))start.value=String(Math.max(0,Number(end.value)-0.1));updateTimes();});
+$('previewClip').addEventListener('click',()=>{
+ const a=Number(start.value),b=Number(end.value);if(b-a<0.2){$('status').textContent='Select a longer clip (at least 0.2 seconds).';return;}
+ video.currentTime=a;video.play().catch(()=>{});
+ const stop=()=>{if(video.currentTime>=b){video.pause();video.removeEventListener('timeupdate',stop);}};
+ video.addEventListener('timeupdate',stop);
+});
+
+$('detect').addEventListener('click',async()=>{
+ if(!selectedFile)return;
+ const btn=$('detect');btn.disabled=true;$('suggestions').innerHTML='';
+ try{
+  $('detectStatus').textContent='Reading audio… Keep this page open.';
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)throw new Error('Audio analysis is not supported in this browser.');
+  const ctx=new AudioCtx();
+  const buffer=await selectedFile.arrayBuffer();
+  const audio=await ctx.decodeAudioData(buffer);
+  const duration=audio.duration,rate=audio.sampleRate,channels=audio.numberOfChannels;
+  if(!duration||duration<2)throw new Error('This video has too little audio to analyze.');
+  const windowSec=0.5,stepSec=0.25,frames=Math.floor(rate*windowSec),step=Math.max(1,Math.floor(rate*stepSec));
+  const channelData=[];for(let c=0;c<channels;c++)channelData.push(audio.getChannelData(c));
+  const scores=[];
+  for(let pos=0;pos+frames<channelData[0].length;pos+=step){
+   let sum=0,count=0;
+   for(let c=0;c<channels;c++){const data=channelData[c];for(let i=pos;i<pos+frames;i+=4){const v=data[i];sum+=v*v;count++;}}
+   scores.push({t:pos/rate,rms:Math.sqrt(sum/Math.max(1,count))});
+  }
+  await ctx.close();
+  if(scores.length<2)throw new Error('Could not find enough audio samples.');
+  const clipLen=Math.min(Number($('clipLength').value),duration);
+  const hop=Math.max(1,Math.round(stepSec/(step/rate)));
+  const win=Math.max(1,Math.round(clipLen/stepSec));
+  const candidates=[];
+  for(let i=0;i+win<scores.length;i+=hop){
+   let total=0,peak=0;
+   for(let j=i;j<i+win;j++){total+=scores[j].rms;if(scores[j].rms>peak)peak=scores[j].rms;}
+   candidates.push({start:scores[i].t,end:Math.min(duration,scores[i].t+clipLen),score:total/win+peak*0.12});
+  }
+  candidates.sort((a,b)=>b.score-a.score);
+  const chosen=[];
+  for(const c of candidates){
+   if(chosen.every(x=>c.end<=x.start+2||c.start>=x.end-2))chosen.push(c);
+   if(chosen.length===3)break;
+  }
+  if(!chosen.length)throw new Error('No usable audio highlights found.');
+  chosen.sort((a,b)=>a.start-b.start);
+  suggestedClips=chosen.map(c=>({start:c.start,end:c.end,score:c.score}));
+  $('exportAll').disabled=false;
+  const maxScore=Math.max(...chosen.map(x=>x.score));
+  $('detectStatus').textContent='Found '+chosen.length+' energetic moment(s). Tap Use clip to select one.';
+  chosen.forEach((c,i)=>{
+   const el=document.createElement('div');el.className='suggestion';
+   const label=document.createElement('div');
+   const strong=document.createElement('strong');strong.textContent='Suggestion '+(i+1);
+   const small=document.createElement('div');small.className='muted';
+   small.textContent=fmt(c.start)+'s – '+fmt(c.end)+'s · energy '+Math.round(c.score/maxScore*100)+'%';
+   label.append(strong,small);
+   const use=document.createElement('button');use.textContent='Use clip';
+   use.addEventListener('click',()=>{setSelection(c.start,c.end);video.currentTime=c.start;video.pause();$('status').textContent='Suggestion selected. Preview it or export.';});
+   el.append(label,use);$('suggestions').append(el);
+  });
+ }catch(err){
+  $('detectStatus').textContent='Could not analyze this video: '+(err&&err.message?err.message:String(err))+' Try a video with audio.';
+ }finally{btn.disabled=false;}
+});
+
+async function loadEngine(){
+ if(engineReady)return;
+ if(!window.FFmpegWASM||!window.FFmpegUtil||!window.FFmpegUtil.toBlobURL)throw new Error('FFmpeg scripts did not load. Check internet and refresh.');
+ const {FFmpeg}=window.FFmpegWASM,toBlobURL=window.FFmpegUtil.toBlobURL;ffmpeg=new FFmpeg();
+ $('status').textContent='Downloading FFmpeg engine and worker…';
+ ffmpeg.on('log',({message})=>{if(message)$('status').textContent=message.slice(-150);});
+ ffmpeg.on('progress',({progress})=>{$('bar').style.width=Math.max(0,Math.min(100,progress*100))+'%';});
+ const coreBase='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd';
+ const coreURL=await toBlobURL(coreBase+'/ffmpeg-core.js','text/javascript');
+ const wasmURL=await toBlobURL(coreBase+'/ffmpeg-core.wasm','application/wasm');
+ await ffmpeg.load({coreURL,wasmURL});engineReady=true;
+}
+async function runExport(fast){
+ if(!selectedFile)return;
+ const a=Number(start.value),b=Number(end.value);
+ if(b-a<0.2){$('status').textContent='Please select a clip longer than 0.2 seconds.';return;}
+ if(b-a>300){$('status').textContent='For this first test, export 5 minutes or less.';return;}
+ $('export').disabled=true;$('exportFast').disabled=true;$('download').classList.add('hidden');$('bar').style.width='0%';
+ let inputName='input-video.mp4',outputName='clipviral-output.mp4';
+ try{
+  await loadEngine();$('status').textContent='Preparing video…';
+  const ext=(selectedFile.name.split('.').pop()||'mp4').replace(/[^a-z0-9]/gi,'')||'mp4';
+  inputName='input-video.'+ext;
+  await ffmpeg.writeFile(inputName,new Uint8Array(await selectedFile.arrayBuffer()));
+  $('status').textContent=fast?'Fast export: copying existing video/audio streams…':'Accurate export: encoding video… Keep this page open.';
+  const args=fast
+   ? ['-ss',String(a),'-i',inputName,'-t',String(b-a),'-map','0:v:0?','-map','0:a:0?','-c','copy','-avoid_negative_ts','make_zero','-movflags','+faststart',outputName]
+   : ['-ss',String(a),'-i',inputName,'-t',String(b-a),'-c:v','libx264','-preset','ultrafast','-crf','23','-c:a','aac','-b:a','128k','-movflags','+faststart',outputName];
+  await ffmpeg.exec(args);
+  const out=await ffmpeg.readFile(outputName),blob=new Blob([out],{type:'video/mp4'});
+  if(outputUrl)URL.revokeObjectURL(outputUrl);outputUrl=URL.createObjectURL(blob);
+  $('download').href=outputUrl;$('download').classList.remove('hidden');
+  $('status').textContent=fast?'Fast export complete. Note: clip boundaries may shift slightly to nearby keyframes.':'Accurate export complete. Your trimmed MP4 is ready.';
+  $('bar').style.width='100%';
+ }catch(err){$('status').textContent='Export failed: '+(err&&err.message?err.message:String(err))+' — try Accurate export if Fast export failed.';}
+ finally{
+  try{await ffmpeg.deleteFile(inputName);}catch(e){}
+  try{await ffmpeg.deleteFile(outputName);}catch(e){}
+  $('export').disabled=false;$('exportFast').disabled=false;
+ }
+}
+
+async function exportAllSuggestions(){
+ if(!selectedFile||!suggestedClips.length)return;
+ const btn=$('exportAll');btn.disabled=true;$('export').disabled=true;$('exportFast').disabled=true;
+ $('batchResults').innerHTML='Preparing '+suggestedClips.length+' clips…';
+ $('bar').style.width='0%';
+ const links=document.createElement('div');links.className='downloadList';
+ try{
+  await loadEngine();
+  const ext=(selectedFile.name.split('.').pop()||'mp4').replace(/[^a-z0-9]/gi,'')||'mp4';
+  const inputName='batch-input.'+ext;
+  await ffmpeg.writeFile(inputName,new Uint8Array(await selectedFile.arrayBuffer()));
+  for(let i=0;i<suggestedClips.length;i++){
+   const c=suggestedClips[i],outName='clipviral-highlight-'+(i+1)+'.mp4';
+   $('batchResults').textContent='Exporting clip '+(i+1)+' of '+suggestedClips.length+'…';
+   const args=['-ss',String(c.start),'-i',inputName,'-t',String(c.end-c.start),'-map','0:v:0?','-map','0:a:0?','-c','copy','-avoid_negative_ts','make_zero','-movflags','+faststart',outName];
+   await ffmpeg.exec(args);
+   const data=await ffmpeg.readFile(outName);
+   const url=URL.createObjectURL(new Blob([data],{type:'video/mp4'}));
+   const a=document.createElement('a');a.href=url;a.download='clipviral-highlight-'+(i+1)+'.mp4';
+   a.textContent='⬇ Download Highlight '+(i+1)+' ('+fmt(c.start)+'s–'+fmt(c.end)+'s)';
+   links.appendChild(a);
+   try{await ffmpeg.deleteFile(outName);}catch(e){}
+   $('bar').style.width=Math.round((i+1)/suggestedClips.length*100)+'%';
+  }
+  $('batchResults').textContent='All '+suggestedClips.length+' clips are ready. Tap each link to save it to your phone.';
+  $('batchResults').appendChild(links);
+  try{await ffmpeg.deleteFile(inputName);}catch(e){}
+ }catch(err){
+  $('batchResults').textContent='Batch export failed: '+(err&&err.message?err.message:String(err))+' Try exporting clips one at a time.';
+ }
+ finally{btn.disabled=false;$('export').disabled=false;$('exportFast').disabled=false;}
+}
+$('exportAll').addEventListener('click',exportAllSuggestions);
+
+$('exportFast').addEventListener('click',()=>runExport(true));
+$('export').addEventListener('click',()=>runExport(false));
+</script></body></html>
